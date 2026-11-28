@@ -1,6 +1,7 @@
 import { TransitionLink } from "@/components/transition-link"
 import { ArtifactCardMedia } from "@/components/artifact-media"
 import { IucnBadge, TypeChip } from "@/components/badges"
+import { IucnLadder } from "@/components/iucn-ladder"
 import { GUILD_META, cn } from "@/lib/utils"
 import type { Artifact } from "@/lib/types"
 
@@ -46,16 +47,19 @@ export function ArtifactCard({
         </p>
       )}
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs text-muted-foreground">
-        {meta.slice(0, 2).map((m) => (
-          <span key={m} className="capitalize">
-            {m}
+      <div className="mt-auto pt-4">
+        <IucnLadder category={artifact.iucn?.category} className="mb-2 block" />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          {meta.slice(0, 2).map((m) => (
+            <span key={m} className="capitalize">
+              {m}
+            </span>
+          ))}
+          <span className="ml-auto inline-flex items-center gap-1.5">
+            <span className="size-1 rounded-full bg-kelp" aria-hidden />
+            {artifact.sources.length} source{artifact.sources.length === 1 ? "" : "s"}
           </span>
-        ))}
-        <span className="ml-auto inline-flex items-center gap-1.5">
-          <span className="size-1 rounded-full bg-kelp" aria-hidden />
-          {artifact.sources.length} source{artifact.sources.length === 1 ? "" : "s"}
-        </span>
+        </div>
       </div>
     </TransitionLink>
   )

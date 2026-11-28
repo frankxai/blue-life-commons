@@ -37,6 +37,16 @@ export const IUCN_META: Record<
   NE: { label: "Not Evaluated", color: "oklch(0.7 0.01 240)", textOnColor: "#152030" },
 }
 
+/**
+ * One normalisation for IUCN codes, used by both the badge and the ladder, so a
+ * record cannot show a ladder at one category and a badge at another.
+ */
+export function normaliseIucnCategory(raw?: string): string | undefined {
+  if (!raw) return undefined
+  const code = raw.trim().toUpperCase()
+  return code in IUCN_META ? code : undefined
+}
+
 export const WELFARE_META: Record<string, { label: string; color: string }> = {
   thriving: { label: "Thriving", color: "var(--color-kelp)" },
   stable: { label: "Stable", color: "var(--color-primary)" },
