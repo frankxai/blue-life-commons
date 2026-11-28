@@ -30,7 +30,7 @@ of sources and the region/guild labels are unchanged.
 ## Evidence
 
 - `before/` production and `after/` the identical local build at 1440, 768 and 390.
-- `after/cards-desktop.png` is the featured section at 2x.
+- `after/cards-desktop.jpg` is the featured section at 2x.
 - Counts from served HTML with tags stripped.
 - No horizontal overflow at any captured width (scrollWidth equals viewport at 375, 768, 1440).
 
