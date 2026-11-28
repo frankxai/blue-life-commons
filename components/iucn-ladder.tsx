@@ -1,4 +1,4 @@
-import { IUCN_META } from "@/lib/utils"
+import { IUCN_META, normaliseIucnCategory } from "@/lib/utils"
 
 /**
  * Where a species sits on the IUCN Red List threat scale, drawn from the
@@ -10,19 +10,18 @@ import { IUCN_META } from "@/lib/utils"
  * Only the active node is filled. Filling every node below it would read as a
  * history, and the record publishes one position, not a trend.
  *
- * aria-hidden: IucnBadge renders on the same condition (`artifact.iucn?.category`)
- * and prints the code and the full label.
+ * The code is normalised by the same helper the badge uses, so the ladder and
+ * the badge cannot disagree. aria-hidden: the badge beside it prints the code
+ * and the full label.
  */
 const LADDER = ["LC", "NT", "VU", "EN", "CR", "EW", "EX"] as const
-type LadderCode = (typeof LADDER)[number]
 
 export function IucnLadder({ category, className }: { category?: string; className?: string }) {
-  if (!category) return null
-  const code = category.trim().toUpperCase() as LadderCode
-  const index = LADDER.indexOf(code)
+  const code = normaliseIucnCategory(category)
+  if (!code) return null
+  const index = LADDER.indexOf(code as (typeof LADDER)[number])
   if (index === -1) return null
   const meta = IUCN_META[code]
-  if (!meta) return null
 
   const W = 96
   const H = 14

@@ -1,4 +1,4 @@
-import { IUCN_META, TYPE_LABELS, WELFARE_META, cn } from "@/lib/utils"
+import { IUCN_META, TYPE_LABELS, WELFARE_META, cn, normaliseIucnCategory } from "@/lib/utils"
 import type { ReviewState } from "@/lib/types"
 
 export function Chip({
@@ -56,7 +56,8 @@ export function IucnBadge({
   size?: "sm" | "md"
 }) {
   if (!category) return null
-  const meta = IUCN_META[category] ?? IUCN_META.NE
+  const code = normaliseIucnCategory(category)
+  const meta = code ? IUCN_META[code] : IUCN_META.NE
   return (
     <span
       className={cn(
