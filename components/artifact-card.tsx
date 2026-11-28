@@ -2,6 +2,7 @@ import { TransitionLink } from "@/components/transition-link"
 import { ArtifactCardMedia } from "@/components/artifact-media"
 import { IucnBadge, TypeChip } from "@/components/badges"
 import { IucnLadder } from "@/components/iucn-ladder"
+import { ProvenanceStamp } from "@/components/starlight-materials/provenance/ProvenanceStamp"
 import { GUILD_META, cn } from "@/lib/utils"
 import type { Artifact } from "@/lib/types"
 
@@ -49,6 +50,9 @@ export function ArtifactCard({
 
       <div className="mt-auto pt-4">
         <IucnLadder category={artifact.iucn?.category} className="mb-2 block" />
+        {artifact.last_verified ? (
+          <ProvenanceStamp subject="verified" asOf={artifact.last_verified} className="mb-2 inline-flex" />
+        ) : null}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {meta.slice(0, 2).map((m) => (
             <span key={m} className="capitalize">
