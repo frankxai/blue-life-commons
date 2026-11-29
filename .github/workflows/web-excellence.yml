@@ -63,3 +63,6 @@ jobs:
       - name: Lint changed UI files
         # checkout above used fetch-depth: 0, so the base ref is already local.
         run: node .claude/ci/web-guidelines-lint.mjs --changed --base "origin/${{ github.base_ref }}"
+
+      - name: Vendored materials match their manifest
+        run: node scripts/vendor-check.mjs
