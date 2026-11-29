@@ -1,0 +1,12 @@
+{
+  "package": "Starlight-Intelligence/starlight-design-intelligence packages/materials",
+  "components": {
+    "provenance-stamp": {
+      "commit": "11a8b38944b232fad722217e3a5293a1c5f12774",
+      "files": {
+        "components/starlight-materials/provenance/age.ts": "9ffbd25138328c1120e16b3a6173243e14e3f6e4eef4625d2599343c60724fb6",
+        "components/starlight-materials/provenance/ProvenanceStamp.tsx": "67cd05acb4162a6f99a442c9c1e4855b41f14258e3e0150403cecb935fd2ffde"
+      }
+    }
+  }
+}

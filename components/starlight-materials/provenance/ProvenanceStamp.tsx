@@ -1,25 +1,36 @@
-/**
- * Vendored from @starlight/materials at merge commit 05e3627,
- * packages/materials/src/provenance/ProvenanceStamp.tsx. See ./age.ts for why
- * this is vendored rather than imported. Do not edit here.
- */
-import { provenanceAge } from './age'
+// @starlight/materials vendored: component=provenance-stamp commit=11a8b38944b232fad722217e3a5293a1c5f12774 file=src/provenance/ProvenanceStamp.tsx
+// Vendored, not imported: the package is not on npm yet. Do not edit here;
+// fix the package, then re-vendor. Run: node bin/vendor.mjs check --at .
+import { provenanceAge } from './age';
 
+/**
+ * The stamp a baked number wears: its as-of date, its age, and whether it has
+ * gone stale. An unknown or unreadable date prints as stale, never as fresh.
+ *
+ * Not a badge for decoration: render it beside a number the page is asking a
+ * reader to trust, and only where the date is real.
+ */
 export interface ProvenanceStampProps {
-  asOf: string
-  staleAfterDays?: number
-  subject?: string
-  className?: string
+  /** ISO date or timestamp the value was measured at. */
+  asOf: string;
+  /** Days after which the value is considered stale. Default 90. */
+  staleAfterDays?: number;
+  /** Clock for tests and server renders. Defaults to now. */
+  now?: Date;
+  /** Optional noun for the thing measured, e.g. "pulse". */
+  subject?: string;
+  className?: string;
 }
 
 export function ProvenanceStamp({
   asOf,
   staleAfterDays = 90,
+  now,
   subject,
   className,
 }: ProvenanceStampProps) {
-  const age = provenanceAge(asOf, new Date(), staleAfterDays)
-  const stale = age.tone === 'stale'
+  const age = provenanceAge(asOf, now, staleAfterDays);
+  const stale = age.tone === 'stale';
 
   return (
     <span
@@ -30,23 +41,23 @@ export function ProvenanceStamp({
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 5,
-        padding: '1px 7px',
+        gap: 6,
+        padding: '2px 8px',
         borderRadius: 999,
-        border: `1px solid ${stale ? 'rgba(251,246,235,.18)' : 'rgba(45,212,191,.35)'}`,
-        background: stale ? 'transparent' : 'rgba(45,212,191,.10)',
-        fontFamily: 'ui-monospace, "Cascadia Code", Consolas, monospace',
+        border: `1px solid ${stale ? 'currentColor' : 'transparent'}`,
+        background: stale ? 'transparent' : 'currentColor',
+        color: stale ? 'inherit' : 'inherit',
+        fontFamily: 'ui-monospace, Consolas, monospace',
         fontSize: '10px',
-        letterSpacing: '0.06em',
+        letterSpacing: '0.08em',
         textTransform: 'uppercase',
-        opacity: stale ? 0.7 : 1,
-        whiteSpace: 'nowrap',
+        opacity: stale ? 0.62 : 0.9,
       }}
     >
-      <span aria-hidden="true" style={{ fontSize: '7px' }}>{stale ? '○' : '●'}</span>
+      <span aria-hidden="true" style={{ fontSize: '8px' }}>{stale ? '○' : '●'}</span>
       {subject ? <span>{subject}</span> : null}
-      <span>{asOf.slice(0, 10)}</span>
-      <span>{age.days === null ? 'age unknown' : `${age.days}d`}</span>
+      <span>as of {asOf.slice(0, 10)}</span>
+      {age.days === null ? <span>age unknown</span> : <span>{age.days}d</span>}
     </span>
-  )
+  );
 }

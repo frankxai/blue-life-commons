@@ -1,3 +1,6 @@
+// @starlight/materials vendored: component=provenance-stamp commit=11a8b38944b232fad722217e3a5293a1c5f12774 file=src/provenance/age.ts
+// Vendored, not imported: the package is not on npm yet. Do not edit here;
+// fix the package, then re-vendor. Run: node bin/vendor.mjs check --at .
 /**
  * How old a baked number is, and whether it has gone stale.
  *
