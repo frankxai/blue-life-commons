@@ -6,6 +6,7 @@ import { DeepTimeHomeStrip } from "@/components/home/deep-time-strip"
 import { Featured } from "@/components/home/featured"
 import { Principles } from "@/components/home/principles"
 import { GuardianPreview, ClosingCta } from "@/components/home/closing"
+import { AxAnswerBlock } from "@/components/ax/AxAnswerBlock"
 import {
   getAllArtifacts,
   getCommonsStats,
@@ -65,6 +66,12 @@ export default function HomePage() {
   return (
     <>
       <HomeHero stats={stats} proof={proof} />
+      {/* The facts an agent must read without JavaScript, rendered from ax/site.json. */}
+      <section className="border-b py-12">
+        <div className="mx-auto max-w-4xl px-6">
+          <AxAnswerBlock className="prose-ocean [&>section>*+*]:mt-4" jsonLd={false} />
+        </div>
+      </section>
       <ModelSection />
       <DeepTimeHomeStrip />
       <Featured artifacts={featured} />
