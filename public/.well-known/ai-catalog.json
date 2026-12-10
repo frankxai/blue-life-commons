@@ -1,0 +1,42 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Blue Life Commons",
+  "canonical": "https://bluelifecommons.org",
+  "description": "An open, source-led commons of ocean intelligence where records publish with citations, review state, rights metadata and Git history under CC BY 4.0.",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://bluelifecommons.org/",
+      "title": "Blue Life Commons",
+      "description": "An open, source-led commons of ocean intelligence where records publish with citations, review state, rights metadata and Git history under CC BY 4.0."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://bluelifecommons.org/llms.txt",
+      "title": "Blue Life Commons llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://bluelifecommons.org/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://bluelifecommons.org/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://bluelifecommons.org/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}
