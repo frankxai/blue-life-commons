@@ -1,0 +1,64 @@
+{
+  "id": "blue-life-commons",
+  "canonical": "https://bluelifecommons.org",
+  "name": "Blue Life Commons",
+  "brand": "Blue Life Commons",
+  "category": "open data commons",
+  "status": "live",
+  "oneLiner": "An open, source-led commons of ocean intelligence where records publish with citations, review state, rights metadata and Git history under CC BY 4.0.",
+  "audience": "researchers and contributors who need ocean records with provenance they can check",
+  "entity": {
+    "legalName": "Starlight Intelligence Systems",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "free",
+    "note": "An open commons under CC BY 4.0; nothing is sold."
+  },
+  "answer": {
+    "what": "Blue Life Commons is an open intelligence commons for ocean life. Each record publishes with citations, an explicit review state, rights metadata and Git history, under a CC BY 4.0 licence, so a claim can be traced to its source and its reviewer.",
+    "who": "Researchers, contributors and readers who need provenance rather than a summary.",
+    "notFor": "Anyone needing a licensed commercial dataset or a real-time feed.",
+    "start": [
+      "Browse the published records.",
+      "Check the citation and review state on any record.",
+      "Contribute through the repository workflow."
+    ],
+    "limits": [
+      "CC BY 4.0: attribution is required.",
+      "Review state is published per record; unreviewed records say so."
+    ],
+    "setupTime": "One reading session.",
+    "requirements": [
+      "A browser",
+      "Git for contributing"
+    ]
+  },
+  "surfaces": {},
+  "agent": {
+    "mcp": null,
+    "cli": null,
+    "openapi": null,
+    "auth": "unsupported"
+  },
+  "links": [
+    {
+      "href": "/",
+      "title": "The commons",
+      "description": "Records, citations and review state.",
+      "group": "Read"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How is Blue Life Commons licensed?",
+      "a": "CC BY 4.0. Records publish with citations, review state, rights metadata and Git history, and attribution is required."
+    }
+  ]
+}

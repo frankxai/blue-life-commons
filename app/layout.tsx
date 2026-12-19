@@ -82,6 +82,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} bg-background`}
     >
       <body className="min-h-dvh flex flex-col antialiased">
+        {/* Agent-facing discovery links, rendered from ax/site.json. */}
+        <link rel="alternate" type="text/plain" href="https://bluelifecommons.org/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://bluelifecommons.org/.well-known/ai-catalog.json" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":"Blue Life Commons","url":"https://bluelifecommons.org","description":"An open, source-led commons of ocean intelligence. Records publish with citations, explicit review state, rights metadata, and Git history under a CC BY 4.0 license.","parentOrganization":{"@type":"Organization","name":"Starlight Intelligence Systems"}}) }}

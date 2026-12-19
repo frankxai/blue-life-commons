@@ -1,25 +1,43 @@
 # Blue Life Commons
 
-Blue Life Commons is an open, reviewed, CC-BY commons of ocean intelligence.
-This site provides source-led artifacts about ocean species, regions, field missions, and datasets.
+> An open, source-led commons of ocean intelligence where records publish with citations, review state, rights metadata and Git history under CC BY 4.0.
 
-Available pages:
-- /about
-- /catalog
-- /contribute
-- /ecosystem
-- /encyclopedia
-- /governance
-- /guardian
-- /impact
-- /media-intelligence
-- /missions
-- /partners
-- /privacy
-- /regions
-- /research
-- /services
-- /species
-- /species/deep-time
-- /support
-- /terms
+Canonical: https://bluelifecommons.org
+Brand: Blue Life Commons
+Built by Frank Riemer, Amsterdam, NL.
+
+## What this is
+
+Blue Life Commons is an open intelligence commons for ocean life. Each record publishes with citations, an explicit review state, rights metadata and Git history, under a CC BY 4.0 licence, so a claim can be traced to its source and its reviewer.
+
+Who it is for: Researchers, contributors and readers who need provenance rather than a summary.
+Not for: Anyone needing a licensed commercial dataset or a real-time feed.
+
+## Price
+
+Free. No account required.
+
+## How to start
+
+- Browse the published records.
+- Check the citation and review state on any record.
+- Contribute through the repository workflow.
+- Time to first result: One reading session.
+
+## Limits
+
+- CC BY 4.0: attribution is required.
+- Review state is published per record; unreviewed records say so.
+
+## Read
+
+- [The commons](https://bluelifecommons.org/): Records, citations and review state.
+
+## Questions this site answers
+
+### How is Blue Life Commons licensed?
+
+CC BY 4.0. Records publish with citations, review state, rights metadata and Git history, and attribution is required.
+
+---
+Generated from packages/ax/sites/blue-life-commons.json. Facts on https://bluelifecommons.org are authoritative; this file only indexes them.
