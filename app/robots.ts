@@ -1,6 +1,16 @@
 import type { MetadataRoute } from "next"
 
-const AI_BOTS = ["GPTBot", "ChatGPT-User", "Google-Extended", "Anthropic-ai", "Claude-Web", "PerplexityBot"]
+const AI_BOTS = [
+  "GPTBot",
+  "ChatGPT-User",
+  "Google-Extended",
+  "Anthropic-ai",
+  "Claude-Web",
+  "PerplexityBot",
+  "OAI-SearchBot",
+  "Claude-SearchBot",
+  "CCBot",
+]
 
 export default function robots(): MetadataRoute.Robots {
   // Previews and branch deployments stay fully closed: one disallow-all group, no
