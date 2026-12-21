@@ -71,6 +71,47 @@ export const viewport: Viewport = {
   colorScheme: "light",
 }
 
+const CANONICAL = "https://bluelifecommons.org"
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${CANONICAL}/#organization`,
+      name: "Blue Life Commons",
+      url: CANONICAL,
+      description:
+        "An open, source-led commons of ocean intelligence. Records publish with citations, explicit review state, rights metadata, and Git history under a CC BY 4.0 license.",
+      parentOrganization: { "@type": "Organization", name: "Starlight Intelligence Systems" },
+      sameAs: ["https://github.com/frankxai", "https://www.linkedin.com/in/frankxai"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${CANONICAL}/#website`,
+      url: CANONICAL,
+      name: "Blue Life Commons",
+      description:
+        "An open, source-led commons of ocean intelligence. Records publish with citations, explicit review state, rights metadata, and Git history under a CC BY 4.0 license.",
+      inLanguage: "en",
+      publisher: { "@id": `${CANONICAL}/#organization` },
+    },
+    {
+      "@type": "Dataset",
+      "@id": `${CANONICAL}/#dataset`,
+      name: "Blue Life Commons",
+      url: CANONICAL,
+      description:
+        "An open, source-led commons of ocean intelligence where records publish with citations, review state, rights metadata and Git history under CC BY 4.0.",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      creator: { "@id": `${CANONICAL}/#organization` },
+      publisher: { "@id": `${CANONICAL}/#organization` },
+      inLanguage: "en",
+      isAccessibleForFree: true,
+    },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -87,7 +128,7 @@ export default function RootLayout({
         <link rel="ai-catalog" href="https://bluelifecommons.org/.well-known/ai-catalog.json" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"Organization","name":"Blue Life Commons","url":"https://bluelifecommons.org","description":"An open, source-led commons of ocean intelligence. Records publish with citations, explicit review state, rights metadata, and Git history under a CC BY 4.0 license.","parentOrganization":{"@type":"Organization","name":"Starlight Intelligence Systems"}}) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         <a
           href="#main"
