@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Artifact } from "@/lib/types"
 import type { ApprovedSpeciesMedia } from "@/lib/media"
 import {
@@ -11,23 +12,25 @@ import { HeroVideoPlayer } from "@/components/hero-video-player"
 function MediaImage({
   media,
   loading,
+  sizes,
   className,
   fit = "cover",
 }: {
   media: ApprovedSpeciesMedia
   loading: "eager" | "lazy"
+  sizes: string
   className?: string
   fit?: "cover" | "contain"
 }) {
   return (
-    <img
+    <Image
       src={media.imageUrl}
       alt={media.altText}
+      fill
+      sizes={sizes}
       loading={loading}
-      decoding="async"
       referrerPolicy="no-referrer"
       className={cn(
-        "h-full w-full",
         fit === "cover" ? "object-cover" : "object-contain",
         className,
       )}
@@ -64,8 +67,8 @@ export function ArtifactCinematicHero({
           <MediaImage
             media={media}
             loading="eager"
+            sizes="(min-width: 1280px) 1216px, 100vw"
             fit="cover"
-            className="absolute inset-0"
           />
         )}
         <div
@@ -129,7 +132,12 @@ export function ArtifactHeroMedia({ artifact }: { artifact: Artifact }) {
             ariaLabel={media.altText}
           />
         ) : (
-          <MediaImage media={media} loading="eager" fit="cover" />
+          <MediaImage
+            media={media}
+            loading="eager"
+            sizes="(min-width: 1024px) 520px, 100vw"
+            fit="cover"
+          />
         )}
       </div>
       <figcaption className="border-t border-border p-4">
@@ -211,10 +219,11 @@ export function MediaCardPreview({
         className,
       )}
     >
-      <div className="aspect-[16/10] bg-muted">
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <MediaImage
           media={media}
           loading="lazy"
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
           fit="cover"
           className="transition-transform duration-300 group-hover:scale-[1.015]"
         />
