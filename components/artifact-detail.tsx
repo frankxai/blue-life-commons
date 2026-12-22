@@ -413,7 +413,7 @@ export function ArtifactDetail({
                     <IucnBadge category={a.iucn?.category} />
                     <WelfareBadge state={a.welfare?.state} />
                     {a.region?.map((r) => (
-                      <Chip key={r} tone="primary">
+                      <Chip key={r} tone="onDark">
                         {formatRegion(r)}
                       </Chip>
                     ))}

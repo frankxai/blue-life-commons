@@ -77,7 +77,7 @@ export function WelfareBadge({ state }: { state?: string }) {
   if (!state) return null
   const meta = WELFARE_META[state] ?? { label: state, color: "var(--color-muted-foreground)" }
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium">
+    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground">
       <span
         className="size-2.5 rounded-full"
         style={{ background: meta.color }}
