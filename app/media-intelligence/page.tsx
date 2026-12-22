@@ -119,7 +119,7 @@ function ApprovedMediaCard({ record }: { record: ApprovedSpeciesRecord }) {
         <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
           {guildLabel}
         </p>
-        <dl className="mt-3 grid gap-2 text-xs text-muted-foreground">
+        <dl className="mt-3 grid grid-cols-1 gap-2 text-xs text-muted-foreground">
           {record.media.assetId && (
             <div>
               <dt className="font-semibold text-foreground">Asset</dt>
@@ -397,7 +397,7 @@ export default function MediaIntelligencePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               Media domain
             </p>
-            <p className="mt-2 font-mono text-sm text-foreground">
+            <p className="mt-2 break-all font-mono text-sm text-foreground">
               {MEDIA_STORAGE_PUBLIC_BASE_URL}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

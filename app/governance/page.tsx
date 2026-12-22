@@ -66,7 +66,7 @@ export default function GovernancePage() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-2">
           {governance && (
-            <section aria-labelledby="gov-doc">
+            <section aria-labelledby="gov-doc" className="min-w-0">
               <h2
                 id="gov-doc"
                 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary"
@@ -80,7 +80,7 @@ export default function GovernancePage() {
             </section>
           )}
           {funding && (
-            <section aria-labelledby="funding-doc">
+            <section aria-labelledby="funding-doc" className="min-w-0">
               <h2
                 id="funding-doc"
                 className="text-xs font-semibold uppercase tracking-[0.16em] text-primary"
