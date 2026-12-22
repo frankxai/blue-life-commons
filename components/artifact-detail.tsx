@@ -24,19 +24,38 @@ import { isMissionOperationallyPublishable } from "@/lib/review-gates"
 import { GITHUB_REPO_URL, cn, formatRegion } from "@/lib/utils"
 import Link from "next/link"
 
-function Breadcrumb({ trail }: { trail: { label: string; href?: string }[] }) {
+function Breadcrumb({
+  trail,
+  tone = "light",
+}: {
+  trail: { label: string; href?: string }[]
+  tone?: "light" | "dark"
+}) {
+  const dark = tone === "dark"
   return (
-    <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+    <nav
+      aria-label="Breadcrumb"
+      className={cn("text-sm", dark ? "text-abyss-muted" : "text-muted-foreground")}
+    >
       <ol className="flex flex-wrap items-center gap-1.5">
         {trail.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1.5">
-            {i > 0 && <span aria-hidden className="text-border">/</span>}
+            {i > 0 && <span aria-hidden>/</span>}
             {item.href ? (
-              <Link href={item.href} className="transition-colors hover:text-primary">
+              <Link
+                href={item.href}
+                className={cn(
+                  "transition-colors",
+                  dark ? "hover:text-glow" : "hover:text-primary",
+                )}
+              >
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-foreground">
+              <span
+                aria-current="page"
+                className={dark ? "text-abyss-foreground" : "text-foreground"}
+              >
                 {item.label}
               </span>
             )}
@@ -371,9 +390,7 @@ export function ArtifactDetail({
       {cinematic ? (
         <header className="border-b border-border bg-abyss text-abyss-foreground">
           <Container className="py-6 sm:py-8 lg:py-10">
-            <div className="text-abyss-muted [&_a]:text-abyss-muted [&_a:hover]:text-glow">
-              <Breadcrumb trail={trail} />
-            </div>
+            <Breadcrumb trail={trail} tone="dark" />
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <TypeChip type={a.type} />
