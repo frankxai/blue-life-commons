@@ -1,6 +1,14 @@
+// scripts/build-cloudflare.mjs sets STATIC_EXPORT=1. Vercel never does, so the
+// Vercel build stays a normal `next build`.
+const staticExport = process.env.STATIC_EXPORT === "1"
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(staticExport ? { output: "export" } : {}),
   images: {
+    ...(staticExport
+      ? { loader: "custom", loaderFile: "./cloudflare/image-loader.mjs" }
+      : {}),
     remotePatterns: [
       {
         protocol: "https",

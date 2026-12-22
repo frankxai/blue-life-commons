@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next"
 
+// Required by the static export; already the behaviour of the normal build.
+export const dynamic = "force-static"
+
 const AI_BOTS = [
   "GPTBot",
   "ChatGPT-User",

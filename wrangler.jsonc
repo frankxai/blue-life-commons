@@ -1,0 +1,26 @@
+{
+  // Workers Builds: build `npm run build:cloudflare`, deploy `npx wrangler deploy`.
+  // Runtime secret: DEPLOY_HOOK_URL (a Workers Builds deploy hook for main).
+  // robots.txt stays closed until the build variable VERCEL_ENV=production is set.
+  "name": "blue-life-commons",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Same sources as images.remotePatterns in next.config.mjs.
+  "images": {
+    "url_transformations": {
+      "enabled": true,
+      "allowed_origins": [
+        "7xuojupgkl56rqhi.public.blob.vercel-storage.com",
+        "commons.wikimedia.org/wiki/Special:FilePath/"
+      ]
+    }
+  },
+  "triggers": { "crons": ["0 */6 * * *"] }
+}
