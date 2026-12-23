@@ -33,6 +33,8 @@ const nextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Vercel adds this by itself; Cloudflare does not.
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
         ],
       },
     ]
