@@ -11,10 +11,13 @@ export const metadata: Metadata = {
   openGraph: { ...baseOpenGraph, url: "/privacy" },
 }
 
+// Only the Cloudflare build sets STATIC_EXPORT.
+const HOST = process.env.STATIC_EXPORT === "1" ? "Cloudflare" : "Vercel"
+
 const BASELINE = [
   {
     title: "Public website delivery",
-    body: "Vercel hosts and delivers this website. As with ordinary web hosting, request information such as IP address, user-agent, requested URL, timestamp, and security diagnostics may be processed to serve and protect a page. We do not publish a retention promise we have not independently verified.",
+    body: `${HOST} hosts and delivers this website. As with ordinary web hosting, request information such as IP address, user-agent, requested URL, timestamp, and security diagnostics may be processed to serve and protect a page. We do not publish a retention promise we have not independently verified.`,
   },
   {
     title: "No browser identity layer",
