@@ -34,3 +34,6 @@ content/media/blob-upload-output/
 .gpu-export/
 .claude/skills/**/__pycache__/
 .claude/agents.replaced/
+
+# Written by scripts/build-cloudflare.mjs
+/cloudflare/video-sizes.json
