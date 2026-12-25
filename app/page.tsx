@@ -67,11 +67,12 @@ export default function HomePage() {
     <>
       <HomeHero stats={stats} proof={proof} />
       {/* The facts an agent must read without JavaScript, rendered from ax/site.json. */}
-      <section className="border-b py-12">
-        <div className="mx-auto max-w-4xl px-6">
-          <AxAnswerBlock className="prose-ocean [&>section>*+*]:mt-4" jsonLd={false} />
-        </div>
-      </section>
+      <details className="mx-auto max-w-7xl border-b px-4 py-6 sm:px-6 lg:px-8">
+        <summary className="cursor-pointer font-medium text-primary">
+          How to use, credit and contribute to the commons
+        </summary>
+        <AxAnswerBlock className="prose-ocean mt-6 max-w-4xl [&>section>*+*]:mt-4" jsonLd={false} />
+      </details>
       <ModelSection />
       <DeepTimeHomeStrip />
       <Featured artifacts={featured} />

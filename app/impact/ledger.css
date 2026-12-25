@@ -68,7 +68,7 @@
 .ocean-ledger summary::before { content: "+"; color: var(--link); font-size: 1.3rem }
 .ocean-ledger details[open] summary::before { content: "−" }
 .ocean-ledger summary strong { font: 500 .88rem/1.5 var(--font-mono); color: var(--dim); text-align: right }
-.ocean-ledger summary small { font-size: .8rem }
+.ocean-ledger .export-note { font-size: .9rem }
 .ocean-ledger details p { margin: 0 0 1.25rem 1.6rem; font-size: .95rem }
 .ocean-ledger .reference-list { margin-top: 2.5rem }
 .ocean-ledger article {
@@ -102,8 +102,7 @@
   .ocean-banner figcaption h2 { font-size: 1.4rem }
   .ocean-banner figcaption :is(p,a) { font-size: .79rem; margin-block: .4rem }
   .ocean-ledger .worksheet, .ocean-ledger article { grid-template-columns: minmax(0, 1fr); gap: 1rem }
-  .ocean-ledger summary { font-size: .93rem; gap: .6rem; grid-template-columns: auto 1fr minmax(0, 6rem) }
-  .ocean-ledger summary small { display: block }
+  .ocean-ledger summary { font-size: .93rem; gap: .6rem; grid-template-columns: auto 1fr minmax(0, 5rem) }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.ocean-ledger) { scroll-behavior: auto }

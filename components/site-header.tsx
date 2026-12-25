@@ -47,7 +47,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-semibold tracking-tight"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-semibold tracking-tight"
         >
           <WaveMark className="size-8 text-primary" />
           <span className="flex flex-col leading-none">
@@ -58,7 +58,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center xl:flex" aria-label="Primary">
           {NAV.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(item.href + "/")
@@ -67,7 +67,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                  "whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors",
                   active
                     ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -82,14 +82,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href="/support"
-            className="hidden rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             Support the commons
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="Toggle menu"
@@ -102,7 +102,7 @@ export function SiteHeader() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-border bg-background lg:hidden"
+          className="border-t border-border bg-background xl:hidden"
         >
           <nav
             className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6"

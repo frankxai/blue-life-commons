@@ -4,11 +4,11 @@ Begin with one event your team already documents. A weigh ticket from a shorelin
 
 ## From a field sheet to a public result
 
-1. **The field lead selects one measure.** Start at [the worksheet](/impact#record). Use one stable public event ID across every team and funder. Enter an organization name, measurement date, amount and unit, method, public report and Blue Life’s role. Download a JSON draft to your device. A steward can also prepare this with you from your existing spreadsheet.
+1. **The field lead selects one measure.** Start at [the worksheet](https://bluelifecommons.org/impact#record). Use one stable public event ID across every team and funder. Enter an organization name, measurement date, amount and unit, method, public report and Blue Life’s role. Download a JSON draft to your device. A steward can also prepare this with you from your existing spreadsheet.
 2. **The organization decides what may be shared.** Review the public report and every attachment. Remove identifying details, sensitive sites, precise tracks, private links and photo location metadata before any public submission. A public GitHub issue is permanent enough to treat as publication. Keep the unredacted material in your own system.
 3. **A steward prepares a dataset card.** Use the [artifact request](https://github.com/frankxai/blue-life-commons/issues/new?template=artifact-request.yml) with the approved public summary. Reconcile any earlier reports of the same event. Keep the operator, method, dates, contributors and correction history visible in the card. The draft is a starting point. Only the steward adds independent review decisions to a pull request.
 4. **Reviewers check the result.** Confirm the evidence, rights, permission, method, geographic sensitivity and possible double counting. Require science, ethics and editorial approvals. The reviewer can return the record to the team or withhold it. A missing follow-up stays unmeasured. An observed zero, including zero survivors, belongs in the record.
-5. **The team reuses the result.** Check [the ledger](/impact), its linked source and the [JSON summary](/impact/summary.json). Cite the operator and source in your report. Correct the existing record by pull request using the same event ID. A disputed record returns to review and drops out of totals on the next release.
+5. **The team reuses the result.** Check [the ledger](https://bluelifecommons.org/impact), its linked source and the [JSON summary](https://bluelifecommons.org/impact/summary.json). For a yearly report, filter the [event CSV](https://bluelifecommons.org/impact/records.csv) by date, organization, metric and unit before totaling any rows. Cite the operator and source in your report. Correct the existing record by pull request using the same event ID. A disputed record returns to review and drops out of totals on the next release.
 
 ## What qualifies
 
@@ -26,4 +26,4 @@ Keep a second visit to the same restored area as a follow-up on the original car
 
 A proposed first month starts with one conservation team and a closed event. The team times its usual reporting process and the assisted version. A separate reviewer tries to reconstruct the figure from the public record. The pilot succeeds when the team accepts the attribution, a second reader reproduces the figure, and the team can reuse or correct it without our help. Stop when privacy, staff time or data quality gets worse.
 
-No membership, donation or paid integration is required. [Independent organization profiles](/partners) do not imply a relationship. [Contribution rules](../../CONTRIBUTING.md) and [wildlife ethics](../../ETHICS.md) apply throughout.
+No membership, donation or paid integration is required. [Independent organization profiles](https://bluelifecommons.org/partners) do not imply a relationship. [Contribution rules](../../CONTRIBUTING.md) and [wildlife ethics](../../ETHICS.md) apply throughout.

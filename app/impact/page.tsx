@@ -35,10 +35,11 @@ export default function ImpactPage() {
           <div>
             <p className="folio">Blue Life Commons / Impact ledger</p>
             <h1>What changed in the water?</h1>
-            <p className="intro">Follow a cleanup from the scale ticket to the public record. See who did the work, what they measured and where the evidence ends.</p>
+            <p className="intro">How much plastic did a crew weigh? How many corals survived a year? Trace each result to the team that measured it.</p>
             <nav aria-label="Impact ledger sections">
               <a className="primary" href="#field">Explore the ledger <span aria-hidden>↓</span></a>
-              <a href="#record">Prepare a field record</a>
+              <a href="#context">Ocean data</a>
+              <a href="#record">For field teams</a>
             </nav>
           </div>
           {chart && Number.isFinite(pct) && pct >= 0 && pct <= 100 && (
@@ -67,18 +68,20 @@ export default function ImpactPage() {
         <section id="field" className="chapter">
           <div className="ocean-split">
             <div>
-              <p className="folio">01 / Field records</p>
-              <h2>Work documented here</h2>
-              <p>{receipts.length ? "Each total links to the teams and evidence behind it." : "No field measurement has cleared review yet. “No data” means we have no verified figure. A measured zero requires evidence too."}</p>
+              <p className="folio">01 / Blue Life Commons</p>
+              <h2>Field measurements</h2>
+              <p>{receipts.length ? "Each total links to the teams and evidence behind it." : "We’re waiting for the first verified field report. We leave each total open until a team submits evidence and reviewers confirm it."}</p>
               <p>Field teams retain credit for their work. Each record explains Blue Life’s role. Surveys and risk reduction actions cannot tell us how many animals survived.</p>
-              <a href="/impact/summary.json">View the reviewed data (JSON)</a>
+              <p><a href="/impact/summary.json">Reviewed totals (JSON)</a>{" · "}
+                <a href="/impact/records.csv" download>Event records (CSV)</a></p>
+              {receipts.length === 0 && <p className="export-note">The CSV has column headings only until a report clears review.</p>}
             </div>
             <div className="counts">
               {summary.outcomes.map(row => (
                 <details key={row.id}>
                   <summary>
-                    <span>{measures[row.id][0]}</span>
-                    <strong>{row.value === null ? "No data" : row.value.toLocaleString("en-US")} <small>{row.unit}</small></strong>
+                    <span>{measures[row.id][0]}{row.value === null && ["kg", "ha"].includes(row.unit) ? " (" + row.unit + ")" : ""}</span>
+                    <strong>{row.value === null ? "No data" : row.value.toLocaleString("en-US") + " " + row.unit}</strong>
                   </summary>
                   <p>{measures[row.id][2]}</p>
                   {row.receipts.map(r => {
@@ -115,9 +118,9 @@ export default function ImpactPage() {
         <section id="record" className="chapter ocean-split">
           <div>
             <p className="folio">03 / For field teams</p>
-            <h2>Bring one measurement</h2>
+            <h2>Prepare a field record</h2>
             <p>Start with a weigh ticket, a reef follow-up or a survey report. Use the same event ID across every organization involved.</p>
-            <p>The draft stays on your device. Use only a public organization name and a public source. Leave out personal details, exact locations, tracking data and private links.</p>
+            <p>The draft stays on your device. Download it before leaving this page. Use only a public organization name and a public source. Leave out personal details, exact locations, tracking data and private links.</p>
             <p>Have your team verify consent, reuse rights and possible overlaps. A steward can then request a dataset card on GitHub with a public summary. Keep the raw notes private.</p>
             <a href={GITHUB_REPO_URL + "/issues/new?template=artifact-request.yml"}>Open the public contribution form</a>
           </div>

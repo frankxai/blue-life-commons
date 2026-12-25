@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { reviewedImpact, measureIds, measures, clearedClaim } from "../lib/impact.ts"
+import { reviewedCsv, reviewedImpact, measureIds, measures, clearedClaim } from "../lib/impact.ts"
 import { registerImpactTools } from "../lib/impact-webmcp.ts"
 
 function fixture(event = "test-a", metric = "ocean_plastic_kg", value = 0.1) {
@@ -91,4 +91,17 @@ test("WebMCP exposes the same review scope, rejects arguments and unregisters", 
     assert.equal(signal.aborted, true)
   }
   registerImpactTools({}, report)()
+})
+
+test("CSV attributes reviewed events by date and keeps spreadsheet text inert", () => {
+  const good = fixture("record-1", "fish_surveys", 0)
+  good.impact.measurement.operator = 'Ocean, "Field"'
+  good.impact.measurement.commons_role = "=test"
+  const pending = { ...fixture(), status: "draft" }
+  const csv = reviewedCsv([good, pending])
+  assert.equal(reviewedCsv([pending]).trim().split("\r\n").length, 1)
+  assert.equal(csv.trim().split("\r\n").length, 2)
+  assert.ok(csv.includes('"2025-03-01","record-1","Ocean, ""Field"""'))
+  assert.ok(csv.includes(`"'=test","fish_surveys","0","surveys"`))
+  assert.ok(!csv.includes("test-a"))
 })

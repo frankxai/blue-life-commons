@@ -21,9 +21,9 @@ sources:
     indicator:
       topic: "Protection"
       amount: "10.01%"
-      scope: "Ocean area · December 2026"
+      scope: "Worldwide · December 2026"
       note: "Marine protected areas cover 9.73%. Including other effective area-based conservation measures brings coverage to 10.01%. Coverage alone cannot show whether a habitat is recovering."
-  - url: "https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-marine-litter"
+  - url: "https://www.grida.no/publications/747"
     title: "UN Environment Programme"
     tier: 2
     accessed: "2026-12-25"
@@ -49,7 +49,7 @@ sources:
       topic: "Cleanup example"
       amount: "143,993 kg"
       scope: "North Pacific · 2024"
-      note: "The Ocean Cleanup reports this weight of plastic from five trips to the Great Pacific Garbage Patch. The work belongs to that team. It contributes nothing to the Blue Life totals."
+      note: "The Ocean Cleanup reports this weight of plastic from five trips to the Great Pacific Garbage Patch. This is an external example, credited entirely to that crew."
   - url: "https://www.nature.com/articles/s41559-021-01393-4"
     title: "Dietzel et al., Nature Ecology & Evolution"
     tier: 1
@@ -58,7 +58,7 @@ sources:
       topic: "Reef-building corals"
       amount: "About 500 billion colonies"
       scope: "Pacific reefs · 2021 study"
-      note: "The estimated range is 300–800 billion on reefs from Indonesia to French Polynesia. The study counts colonies and covers only part of the world."
+      note: "The estimated range is 300–800 billion on reefs from Indonesia to French Polynesia. This regional estimate counts colonies. It cannot establish a global total."
   - url: "https://www.fisheries.noaa.gov/species/north-atlantic-right-whale"
     title: "NOAA Fisheries"
     tier: 1
@@ -98,7 +98,7 @@ Read each figure alongside its original study in the [ocean field ledger](/impac
 
 ### Protection
 
-**10.01%** · Ocean area · December 2026
+**10.01%** · Worldwide · December 2026
 
 Marine protected areas cover 9.73%. Including other effective area-based conservation measures brings coverage to 10.01%. Coverage alone cannot show whether a habitat is recovering. [Protected Planet](https://www.protectedplanet.net/en)
 
@@ -106,7 +106,7 @@ Marine protected areas cover 9.73%. Including other effective area-based conserv
 
 **75–199 million tonnes** · Global ocean · 2021 estimate
 
-UNEP estimates the mass already in the ocean. The range describes accumulated plastic, so it cannot be read as an annual inflow. [UN Environment Programme](https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-marine-litter)
+UNEP estimates the mass already in the ocean. The range describes accumulated plastic, so it cannot be read as an annual inflow. [UN Environment Programme](https://www.grida.no/publications/747)
 
 ### River inputs
 
@@ -118,13 +118,13 @@ This estimate covers one route into the ocean. Other sources and the stock alrea
 
 **143,993 kg** · North Pacific · 2024
 
-The Ocean Cleanup reports this weight of plastic from five trips to the Great Pacific Garbage Patch. The work belongs to that team. It contributes nothing to the Blue Life totals. [The Ocean Cleanup, 2024 report, p. 8](https://assets.theoceancleanup.com/app/uploads/2025/06/TOC_AnnualReport-2024-v7_compressed.pdf#page=8)
+The Ocean Cleanup reports this weight of plastic from five trips to the Great Pacific Garbage Patch. This is an external example, credited entirely to that crew. [The Ocean Cleanup, 2024 report, p. 8](https://assets.theoceancleanup.com/app/uploads/2025/06/TOC_AnnualReport-2024-v7_compressed.pdf#page=8)
 
 ### Reef-building corals
 
 **About 500 billion colonies** · Pacific reefs · 2021 study
 
-The estimated range is 300–800 billion on reefs from Indonesia to French Polynesia. The study counts colonies and covers only part of the world. [Dietzel et al., Nature Ecology & Evolution](https://www.nature.com/articles/s41559-021-01393-4)
+The estimated range is 300–800 billion on reefs from Indonesia to French Polynesia. This regional estimate counts colonies. It cannot establish a global total. [Dietzel et al., Nature Ecology & Evolution](https://www.nature.com/articles/s41559-021-01393-4)
 
 ### North Atlantic right whales
 
@@ -151,7 +151,7 @@ Compare the same population or site over time with the same method. For reef wor
 ## Sources
 
 - [Protected Planet](https://www.protectedplanet.net/en)
-- [UN Environment Programme](https://www.unep.org/en/what-we-do/ocean-seas-and-coasts/ecosystem-degradation-pollution/plastic-pollution-marine-litter)
+- [UN Environment Programme](https://www.grida.no/publications/747)
 - [Meijer et al., Science Advances](https://doi.org/10.1126/sciadv.aaz5803)
 - [The Ocean Cleanup, 2024 report, p. 8](https://assets.theoceancleanup.com/app/uploads/2025/06/TOC_AnnualReport-2024-v7_compressed.pdf#page=8)
 - [Dietzel et al., Nature Ecology & Evolution](https://www.nature.com/articles/s41559-021-01393-4)

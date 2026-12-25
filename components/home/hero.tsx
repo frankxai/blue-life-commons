@@ -75,11 +75,11 @@ export function HomeHero({
             </span>
 
             <h1 className="mt-6 text-balance font-serif text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
-              The open intelligence commons for ocean life.
+              An open field guide to ocean life.
             </h1>
 
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-abyss-muted">
-              Explore the species that live in our oceans and the places they depend on.
+              Meet the species that live beneath the surface and explore the habitats they depend on.
               Follow each record back to its sources, image rights and expert review.
             </p>
             <p className="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-abyss-muted">
@@ -94,9 +94,6 @@ export function HomeHero({
               </ButtonLink>
               <ButtonLink href="/impact" variant="onDarkGhost">
                 Ocean impact ledger
-              </ButtonLink>
-              <ButtonLink href="/species/deep-time" variant="onDarkGhost">
-                Deep Time ocean giants
               </ButtonLink>
               <ButtonLink href="/contribute" variant="onDarkGhost">
                 Contribute with sources

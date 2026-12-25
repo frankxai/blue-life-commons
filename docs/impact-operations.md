@@ -17,6 +17,19 @@ These are proposed responsibilities. No partner agreement, automatic ingestion o
 
 Use the same pattern for another public cause only after defining its own unit, evidence, steward and withdrawal procedure. Keep its outcomes outside the marine totals. Fund optional training, integration and maintenance separately while the public records, worksheet and export stay open.
 
+## Where shared technology helps
+
+Use one team’s existing report as the starting point. Each service below is optional and requires the operator’s permission. These are proposed uses, with no automatic data connection.
+
+- **Starlight Capture and Academy.** A facilitator turns a consented interview into a draft and teaches a local steward to reproduce the report unaided. Delete raw audio on the agreed schedule. Measure reporting minutes and successful handovers.
+- **Starlight Intelligence and Marine MCP.** Map local columns to the seven measures. Flag missing sources and potential duplicates. Support a reviewer with the original references and a record of changes. Keep approval with the named reviewers.
+- **Blue Life Commons.** Publish the free library, event CSV, JSON and the human-readable ledger. Track documented reuse by a field team or independent reader. Keep essential data portable even when funding ends.
+- **GenCreator and FrankX.** Produce an operator-approved field story, captioned clip or sponsor briefing. Give the team reusable source files and measure return visits to its own volunteer or support page.
+- **Arcanea.** Create clearly labeled fiction and illustrations for learning. Keep them out of identification guides, field records and scientific evidence.
+- **Infrastructure.** GitHub holds public review and correction history. Vercel serves the existing production site behind Cloudflare. The Workers preview should preserve the JSON and CSV paths and Guardian freshness before any transfer. Private NGO evidence stays with the operator.
+
+The funding test is one sponsor paying a field team and a bounded implementation budget, with separate records for each. Publish the funded scope and reporting cost with consent. Report project results once regardless of how many organizations reuse the material. Donors receive attribution for support without control of the findings.
+
 ## Release and maintenance
 
 - The website is the sole publisher. One static JSON route feeds the read-only Marine MCP tool. The page registers an equivalent WebMCP tool only while mounted in a supporting browser. The public JSON document works independently of browser support.

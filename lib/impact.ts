@@ -107,3 +107,23 @@ export function reviewedImpact(artifacts: Artifact[]): Summary {
     }),
   }
 }
+
+// Export one row per reviewed event so teams can group by year without summing unlike units.
+export function reviewedCsv(artifacts: Artifact[]) {
+  const { outcomes } = reviewedImpact(artifacts)
+  const byPath = new Map(artifacts.filter(clearedClaim).map(a => [a.href, a.impact?.measurement]))
+  const rows = [["observed_on", "event_id", "operator", "commons_role", "metric", "value", "unit", "source", "record"]]
+  for (const { id, unit, receipts } of outcomes) {
+    for (const receipt of receipts) {
+      const m = byPath.get(new URL(receipt.artifact).pathname)
+      if (!m || m.event_id !== receipt.eventId) throw new Error("Missing field record")
+      rows.push([m.observed_on, m.event_id, m.operator, m.commons_role, id, String(m.value),
+        unit, receipt.source, receipt.artifact])
+    }
+  }
+  function quote(s: string) {
+    const value = /^[\s]*[=+@-]/.test(s) ? "'" + s : s
+    return '"' + value.replaceAll('"', '""') + '"'
+  }
+  return rows.map(row => row.map(quote).join(",")).join("\r\n") + "\r\n"
+}
