@@ -79,20 +79,21 @@ export function HomeHero({
             </h1>
 
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-abyss-muted">
-              A free, public library about life in the ocean. Records list their
-              sources and image rights, and show whether experts have checked
-              them yet. The knowledge is versioned on GitHub
-              and licensed for reuse.
+              Explore the species that live in our oceans and the places they depend on.
+              Follow each record back to its sources, image rights and expert review.
             </p>
             <p className="mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-abyss-muted">
-              Pages are marked “review-gated” while expert checks are still
-              open, so you can always tell what is confirmed and what is not.
+              Planning a cleanup or tracking a reef over time? The field ledger
+              helps your team document what changed and who did the work.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <ButtonLink href="/species" variant="onDark">
                 Explore species records
                 <ArrowRight />
+              </ButtonLink>
+              <ButtonLink href="/impact" variant="onDarkGhost">
+                Ocean impact ledger
               </ButtonLink>
               <ButtonLink href="/species/deep-time" variant="onDarkGhost">
                 Deep Time ocean giants

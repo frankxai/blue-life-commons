@@ -388,6 +388,24 @@ properties:
     properties:
       claim:
         type: string
+      measurement:
+        description: "One public event and one non-overlapping measure per dataset card."
+        type: object
+        additionalProperties: false
+        required: [event_id, metric, value, unit, observed_on, operator, commons_role, method, evidence, consent, rights, non_overlapping]
+        properties:
+          event_id: {type: string, pattern: "^[a-z0-9][a-z0-9_-]{0,95}$"}
+          metric: {enum: [ocean_plastic_kg, shoreline_plastic_kg, river_plastic_kg, coral_survivors_12m, whale_risk_actions, fish_surveys, habitat_restored_ha]}
+          unit: {enum: [kg, colonies, actions, surveys, ha]}
+          value: {type: number, minimum: 0}
+          observed_on: {type: string, format: date}
+          operator: {type: string, minLength: 1}
+          commons_role: {type: string, minLength: 1}
+          method: {type: string, minLength: 1}
+          evidence: {type: string, pattern: "^https://"}
+          consent: {type: boolean}
+          rights: {type: boolean}
+          non_overlapping: {type: boolean}
       eligible_for_hypercert:
         type: boolean
   contributors:

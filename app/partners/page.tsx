@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { baseOpenGraph } from "@/lib/open-graph"
 import type { Metadata } from "next"
 import { getArtifactsByType } from "@/lib/content"
@@ -27,6 +28,7 @@ export default function PartnersPage() {
         </Container>
       </div>
       <Container className="py-12 sm:py-16">
+        <p className="mb-9 text-lg">Documenting your own project? <Link href="/impact#record" className="text-primary underline underline-offset-4">Prepare a field record on your device</Link>.</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {partners.map((a) => (
             <ArtifactCard key={a.id} artifact={a} />

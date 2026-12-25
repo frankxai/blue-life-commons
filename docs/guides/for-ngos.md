@@ -1,33 +1,29 @@
-# For Conservation NGOs
+# Field records for conservation teams
 
-You run volunteer programs, advocacy campaigns, and grant-and-impact reporting — often with a paper-to-spreadsheet bottleneck, oral knowledge lost to staff turnover, and impact reports that feel like output-theater. Blue Life Commons offers a grounded knowledge spine and a way to make contribution feel like a conversation, not a Git lesson.
+Begin with one event your team already documents. A weigh ticket from a shoreline cleanup is a good first test. The organization that did the work keeps the credit. Blue Life records its own contribution separately, even when that contribution was only preparing a report.
 
-## What the system gives you
+## From a field sheet to a public result
 
-- **A Research-OS starting point** — the public [`marine-mcp`](https://github.com/frankxai/marine-mcp) repository serves reviewed commons records to compatible agents. Dataset cards describe candidate external sources, but this guide does not claim public live-source connectors.
-- **A contract for an Ocean Guardian** — a place- or population-scoped agent can be commissioned around named decisions and review boundaries. Its operator, data sources, code, tests, and welfare safeguards must be inspectable before the result is treated as operational.
-- **A no-Git on-ramp** — the contribution invariant: most of your field staff, fishers, divers, and volunteers will *never* touch GitHub. They contribute knowledge by voice note, interview, or form; a **commons steward** does the Git step, with attribution and consent recorded.
-- **Artifact types built for your ops** — `volunteer-program`, `local-knowledge`, plus region briefings and welfare assessments that ground your advocacy in cited evidence.
-- **An impact ledger** — every merged artifact carries an `impact.claim` and may be `eligible_for_hypercert`, giving you a credible, contributor-credited record for grant and sponsor reporting.
+1. **The field lead selects one measure.** Start at [the worksheet](/impact#record). Use one stable public event ID across every team and funder. Enter an organization name, measurement date, amount and unit, method, public report and Blue Life’s role. Download a JSON draft to your device. A steward can also prepare this with you from your existing spreadsheet.
+2. **The organization decides what may be shared.** Review the public report and every attachment. Remove identifying details, sensitive sites, precise tracks, private links and photo location metadata before any public submission. A public GitHub issue is permanent enough to treat as publication. Keep the unredacted material in your own system.
+3. **A steward prepares a dataset card.** Use the [artifact request](https://github.com/frankxai/blue-life-commons/issues/new?template=artifact-request.yml) with the approved public summary. Reconcile any earlier reports of the same event. Keep the operator, method, dates, contributors and correction history visible in the card. The draft is a starting point. Only the steward adds independent review decisions to a pull request.
+4. **Reviewers check the result.** Confirm the evidence, rights, permission, method, geographic sensitivity and possible double counting. Require science, ethics and editorial approvals. The reviewer can return the record to the team or withhold it. A missing follow-up stays unmeasured. An observed zero, including zero survivors, belongs in the record.
+5. **The team reuses the result.** Check [the ledger](/impact), its linked source and the [JSON summary](/impact/summary.json). Cite the operator and source in your report. Correct the existing record by pull request using the same event ID. A disputed record returns to review and drops out of totals on the next release.
 
-## How to use it today
+## What qualifies
 
-1. **Browse the commons** — open [`CATALOG.md`](../../CATALOG.md). See the partner profiles already published (Mission Blue, Olive Ridley Project, Reef Check, WDC, Point Reyes) for the shape of a credible org artifact.
-2. **Write the guardian brief for your place** — name its scope, decisions, allowed data precision, source contracts, review owners, and stopping conditions. Commission an implementation only when its evidence can be reviewed.
-3. **Capture local knowledge without a steward bottleneck** — collect a sighting, a seasonal pattern, or a community-managed-bay protocol as a voice note or interview, then hand it to a commons steward who drafts a `local-knowledge` artifact with your contributor's `consent` recorded.
-4. **Author an independent organization profile** for your org so agents and researchers can find its work with correct, cited framing. Inclusion does not imply a Blue Life Commons partnership.
-5. **Generate impact records** from merged artifacts for your next grant report — the `impact.claim` field is designed to be lifted directly.
+| Field question | Evidence to bring | What the number can support |
+| --- | --- | --- |
+| Where did the plastic come from? | Event log, location class, scale ticket, tare, consistent moisture basis, sorted plastic weight and destination receipt | One plastic-only mass in kg for ocean, shoreline **or** river. Reject mixed loads without a measured plastic fraction. Never add regional and project reports for the same load. |
+| Did the coral cohort survive? | Original cohort size and date, twelve-month follow-up with counts alive, dead and missing, stable cohort ID | Living colonies in that cohort at that visit. Report the denominator and missing observations in the card. No survival percentage without those details. |
+| Was a whale risk reduced? | Dated operator record of an implemented routing or operational change, risk and follow-up method | One documented action. Require separate outcome research to attribute avoided deaths. |
+| Are fish recovering? | Repeated effort-standardized surveys, comparable timing, species, sampled area, uncertainty and biomass or density | Survey count only. Assess trends within the site series before making a recovery claim. |
+| Has a habitat recovered? | Habitat type, verified baseline, restoration boundary held by the steward, agreed ecological threshold, dated repeat survey and overlap check | Unique hectares meeting the threshold. A designation, planting day or budget alone adds no area. |
 
-## The rules that apply to you
+Keep a second visit to the same restored area as a follow-up on the original card. Compare condition over time without counting the area again. Exclude known overlaps entirely until the steward can isolate the new area.
 
-- **Advocacy must stay inside the evidence.** Welfare assessments center the animal's *interests*, not feelings, with cited, confidence-tagged proxies ([`WELFARE.md`](../../WELFARE.md)). "Support recovery," not "the seals are frightened."
-- **No precise locations** of vulnerable populations or individual animals — regional granularity only ([`ETHICS.md`](../../ETHICS.md)).
-- **Consent and attribution** for community knowledge: the `consent` field records who shared it, their permission, and attribution preference. Don't publish a community's knowledge without it.
-- **Decisions are recorded, not chatted.** Don't debate welfare in Discord — bring it to a GitHub issue. *Discord discusses. GitHub decides.*
-- **No invented conservation claims.** Population, threat, and legal-protection statements need citations to recognized authorities.
+## A practical pilot
 
-## Your first contribution
+A proposed first month starts with one conservation team and a closed event. The team times its usual reporting process and the assisted version. A separate reviewer tries to reconstruct the figure from the public record. The pilot succeeds when the team accepts the attribution, a second reader reproduces the figure, and the team can reuse or correct it without our help. Stop when privacy, staff time or data quality gets worse.
 
-**Author a partner profile for your organization.** It's the natural first artifact — you're the expert on your own work — and it plugs your org into the commons so every downstream agent, researcher, and journalist references you accurately. Open an `artifact-request` issue in [`.github/ISSUE_TEMPLATE/`](../../.github/ISSUE_TEMPLATE/), or have a steward do it, and use an existing profile in `content/partners/` as your template.
-
-> Built on SIP · Blue Life Commons (CC-BY-4.0).
+No membership, donation or paid integration is required. [Independent organization profiles](/partners) do not imply a relationship. [Contribution rules](../../CONTRIBUTING.md) and [wildlife ethics](../../ETHICS.md) apply throughout.
