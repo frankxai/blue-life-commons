@@ -1,3 +1,4 @@
+import { clearedClaim } from "@/lib/impact"
 import type { Artifact } from "@/lib/types"
 import { Container } from "@/components/primitives"
 import {
@@ -377,7 +378,7 @@ export function ArtifactDetail({
   const a = artifact
   const editUrl = `${GITHUB_REPO_URL}/blob/main/${a.githubPath}`
   const approvedMedia = getApprovedSpeciesMedia(a)
-  const impactIsPublished = a.status === "approved" || a.status === "published"
+  const impactIsPublished = clearedClaim(a)
   const missionBodyWithheld =
     a.type === "field-mission" && !isMissionOperationallyPublishable(a)
   const guild = guildFromPath(a.path)

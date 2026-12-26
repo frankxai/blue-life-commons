@@ -66,6 +66,7 @@ function normalizeSources(raw: unknown): Source[] {
       const src = s as Record<string, unknown>
       return {
         url: String(src.url ?? ""),
+        indicator: src.indicator as Source["indicator"],
         title: String(src.title ?? src.url ?? "Source"),
         tier: src.tier ? (Number(src.tier) as 1 | 2 | 3) : undefined,
         accessed: src.accessed ? String(src.accessed) : undefined,

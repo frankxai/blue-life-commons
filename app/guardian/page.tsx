@@ -1,4 +1,5 @@
 import { baseOpenGraph } from "@/lib/open-graph"
+import Link from "next/link"
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import { getGuardianData } from "@/lib/guardian"
@@ -114,8 +115,9 @@ export default function GuardianPage() {
           eyebrow="Guardian"
           tone="dark"
           title="Live signals from the open ocean record"
-          description="The same keyless, open data streams the Ocean Intelligence System watches — surfaced as living context for the commons. Every number is sourced from OBIS and GBIF, cached for six hours, and marked unavailable rather than faked when a source goes quiet."
+          description="OBIS and GBIF collect observations. The same animal can appear many times, and observers visit some places more often than others. These counts describe the records available, not population size."
         />
+        <Link className="mt-5 inline-block text-glow underline underline-offset-4" href="/impact#context">Compare population estimates and field measurements</Link>
         <div className="mt-14">
           <Suspense fallback={<SignalsSkeleton />}>
             <GuardianContent />

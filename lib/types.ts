@@ -26,6 +26,7 @@ export type IucnCategory =
   | "NE"
 
 export interface Source {
+  indicator?: { topic: string; amount: string; scope: string; note: string }
   url: string
   title: string
   tier?: 1 | 2 | 3
@@ -69,6 +70,7 @@ export interface Sensitivity {
 }
 
 export interface Impact {
+  measurement?: import("./impact").Measurement
   claim?: string
   eligible_for_hypercert?: boolean
 }

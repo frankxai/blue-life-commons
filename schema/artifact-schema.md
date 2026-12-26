@@ -110,3 +110,11 @@ license: CC-BY-4.0
 - Artifacts involving live-animal interaction must set `review.ethics: required` (see [ETHICS.md](../ETHICS.md)).
 - An artifact may only move to `status: published` when all applicable reviews are `approved` or `not-applicable`.
 - Translations reference the source artifact's `id` in an additional `translates: <id>` field.
+
+### Field measurements
+
+For the optional `impact.measurement` object, see the [machine schema](artifact-schema.yaml) and [field evidence guide](../docs/guides/for-ngos.md). Use one dataset card under `/research/<slug>` per event. Include a plain-language `impact.claim`, a quoted ISO `last_verified` date, a public sensitivity tier, CC-BY-4.0 and an exact tier 1 or 2 HTTPS source in `sources`. Keep consent, rights and non-overlap false until individually checked. Record the operator and the Commons role in the body as well as the metadata.
+
+Mass and hectares accept up to three decimals. Counts are integers. Measured zero is valid. Omit a measurement for an unknown result. All three reviews must approve before inclusion. Subsequent corrections replace the same record. Event IDs, evidence URLs and canonical record paths must be unique.
+
+Research sources may also carry an `indicator` display note (topic, amount, scope and note). It supplies dated external context only and never qualifies as a field measurement.
