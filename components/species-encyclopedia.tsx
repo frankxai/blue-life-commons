@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { Chip, IucnBadge } from "@/components/badges"
 import { Container, ArrowRight } from "@/components/primitives"
@@ -56,13 +57,14 @@ function HeroMosaic({ entries }: { entries: SpeciesEntry[] }) {
         href={primary.artifact.href}
         className="group min-w-0 overflow-hidden rounded-2xl border border-abyss-border bg-white/5"
       >
-        <div className="aspect-[4/3] bg-abyss-deep">
-          <img
+        <div className="relative aspect-[4/3] overflow-hidden bg-abyss-deep">
+          <Image
             src={primary.media.imageUrl}
             alt={primary.media.altText}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 60vw, 100vw"
             loading="eager"
-            decoding="async"
-            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+            className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
           />
         </div>
         <div className="border-t border-abyss-border p-4">
@@ -82,14 +84,17 @@ function HeroMosaic({ entries }: { entries: SpeciesEntry[] }) {
             href={entry.artifact.href}
             className="group min-w-0 overflow-hidden rounded-xl border border-abyss-border bg-white/5"
           >
-            <div className="aspect-[4/3] bg-abyss-deep">
-              <img
-                src={entry.media?.imageUrl}
-                alt={entry.media?.altText ?? entry.artifact.title}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-              />
+            <div className="relative aspect-[4/3] overflow-hidden bg-abyss-deep">
+              {entry.media && (
+                <Image
+                  src={entry.media.imageUrl}
+                  alt={entry.media.altText}
+                  fill
+                  sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 50vw"
+                  loading="lazy"
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              )}
             </div>
           </Link>
         ))}
@@ -108,13 +113,14 @@ function SpeciesCard({ entry }: { entry: SpeciesEntry }) {
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-elevated)]">
       <Link href={entry.artifact.href} className="block bg-muted">
         {media ? (
-          <div className="aspect-[4/3]">
-            <img
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <Image
               src={media.imageUrl}
               alt={media.altText}
+              fill
+              sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
               loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+              className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
             />
           </div>
         ) : (

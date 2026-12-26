@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next"
 import { getAllArtifacts, isReviewComplete } from "@/lib/content"
 
+// Required by the static export; already the behaviour of the normal build.
+export const dynamic = "force-static"
+
 const SITE_URL = "https://bluelifecommons.org"
 
 export default function sitemap(): MetadataRoute.Sitemap {

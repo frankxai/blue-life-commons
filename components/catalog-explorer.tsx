@@ -128,7 +128,7 @@ export function CatalogExplorer({ items }: { items: CatalogItem[] }) {
             id="region-filter"
             value={region}
             onChange={(e) => setRegion(e.target.value)}
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground outline-none focus:border-primary/50"
+            className="min-w-0 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground focus:border-primary/50"
           >
             <option value="all">All regions</option>
             {regions.map((r) => (
@@ -137,7 +137,7 @@ export function CatalogExplorer({ items }: { items: CatalogItem[] }) {
               </option>
             ))}
           </select>
-          <span className="text-sm text-muted-foreground" aria-live="polite">
+          <span className="shrink-0 text-sm text-muted-foreground" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? "result" : "results"}
           </span>
         </div>

@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Artifact } from "@/lib/types"
 import type { ApprovedSpeciesMedia } from "@/lib/media"
 import {
@@ -11,23 +12,25 @@ import { HeroVideoPlayer } from "@/components/hero-video-player"
 function MediaImage({
   media,
   loading,
+  sizes,
   className,
   fit = "cover",
 }: {
   media: ApprovedSpeciesMedia
   loading: "eager" | "lazy"
+  sizes: string
   className?: string
   fit?: "cover" | "contain"
 }) {
   return (
-    <img
+    <Image
       src={media.imageUrl}
       alt={media.altText}
+      fill
+      sizes={sizes}
       loading={loading}
-      decoding="async"
       referrerPolicy="no-referrer"
       className={cn(
-        "h-full w-full",
         fit === "cover" ? "object-cover" : "object-contain",
         className,
       )}
@@ -64,8 +67,8 @@ export function ArtifactCinematicHero({
           <MediaImage
             media={media}
             loading="eager"
+            sizes="(min-width: 1280px) 1216px, 100vw"
             fit="cover"
-            className="absolute inset-0"
           />
         )}
         <div
@@ -76,36 +79,37 @@ export function ArtifactCinematicHero({
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-abyss-deep/55 via-transparent to-transparent"
           aria-hidden
         />
-
-        <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-7 lg:p-9">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-glow px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-abyss-deep">
-              {isConcept ? "Concept reconstruction" : "Approved primary image"}
-            </span>
-            {media.videoUrl && (
-              <span className="rounded-full border border-white/20 bg-black/30 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-                Cinematic loop
-              </span>
-            )}
-            {media.rightsStatus && (
-              <span className="rounded-full border border-white/15 bg-black/25 px-2.5 py-1 text-[11px] font-medium capitalize text-white/85 backdrop-blur-sm">
-                {media.rightsStatus.replace(/-/g, " ")}
-              </span>
-            )}
-          </div>
-          {titleNode}
-          {metaNode}
-          <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-white/80 sm:mt-3 sm:text-[15px]">
-            {media.altText}
-          </p>
-          {isConcept && (
-            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/55">
-              Generated educational art — not fossil evidence, identification
-              media, or proof of soft-tissue color or behavior.
-            </p>
-          )}
-        </figcaption>
       </div>
+
+      {/* Below the image on phones, where it is taller than the stage; over it from sm up. */}
+      <figcaption className="relative p-4 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-7 lg:p-9">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-glow px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-abyss-deep">
+            {isConcept ? "Concept reconstruction" : "Approved primary image"}
+          </span>
+          {media.videoUrl && (
+            <span className="rounded-full border border-white/20 bg-black/30 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+              Cinematic loop
+            </span>
+          )}
+          {media.rightsStatus && (
+            <span className="rounded-full border border-white/15 bg-black/25 px-2.5 py-1 text-[11px] font-medium capitalize text-white/85 backdrop-blur-sm">
+              {media.rightsStatus.replace(/-/g, " ")}
+            </span>
+          )}
+        </div>
+        {titleNode}
+        {metaNode}
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-white/80 sm:mt-3 sm:text-[15px]">
+          {media.altText}
+        </p>
+        {isConcept && (
+          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/55">
+            Generated educational art — not fossil evidence, identification
+            media, or proof of soft-tissue color or behavior.
+          </p>
+        )}
+      </figcaption>
     </figure>
   )
 }
@@ -129,7 +133,12 @@ export function ArtifactHeroMedia({ artifact }: { artifact: Artifact }) {
             ariaLabel={media.altText}
           />
         ) : (
-          <MediaImage media={media} loading="eager" fit="cover" />
+          <MediaImage
+            media={media}
+            loading="eager"
+            sizes="(min-width: 1024px) 520px, 100vw"
+            fit="cover"
+          />
         )}
       </div>
       <figcaption className="border-t border-border p-4">
@@ -211,10 +220,11 @@ export function MediaCardPreview({
         className,
       )}
     >
-      <div className="aspect-[16/10] bg-muted">
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <MediaImage
           media={media}
           loading="lazy"
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
           fit="cover"
           className="transition-transform duration-300 group-hover:scale-[1.015]"
         />

@@ -1,10 +1,10 @@
+import Image from "next/image"
 import type { Artifact } from "@/lib/types"
 import {
   getSpeciesGallery,
   getSpeciesVideoLinks,
   getUrlHost,
 } from "@/lib/media"
-import { cn } from "@/lib/utils"
 
 function formatTag(value?: string): string | undefined {
   if (!value) return undefined
@@ -54,16 +54,16 @@ export function SpeciesLifeGallery({ artifact }: { artifact: Artifact }) {
                 className="overflow-hidden rounded-2xl border border-border bg-secondary/40"
               >
                 <div className="relative aspect-[16/11] bg-abyss-deep">
-                  <img
+                  {/* Wikimedia sources already ask for a 1200px thumbnail. */}
+                  <Image
                     src={item.imageUrl}
                     alt={item.alt_text ?? item.caption ?? "Species educational image"}
+                    fill
+                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
+                    unoptimized={!item.imageUrl.startsWith("/")}
                     loading="lazy"
-                    decoding="async"
                     referrerPolicy="no-referrer"
-                    className={cn(
-                      "h-full w-full",
-                      item.isConcept ? "object-cover" : "object-cover",
-                    )}
+                    className="object-cover"
                   />
                   <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap gap-1.5 p-2.5">
                     {item.isConcept ? (

@@ -1,5 +1,6 @@
 import { baseOpenGraph } from "@/lib/open-graph"
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { Container, SectionHeading, ButtonLink, ArrowRight } from "@/components/primitives"
 import { getArtifactsByType, getGuildForArtifact } from "@/lib/content"
@@ -89,14 +90,15 @@ function ApprovedMediaCard({ record }: { record: ApprovedSpeciesRecord }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-elevated)]">
       <Link href={record.artifact.href} className="block">
-        <div className="aspect-[4/3] bg-muted">
-          <img
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+          <Image
             src={record.media.imageUrl}
             alt={record.media.altText}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             loading="lazy"
-            decoding="async"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+            className="object-contain transition-transform duration-300 group-hover:scale-[1.015]"
           />
         </div>
       </Link>
@@ -117,7 +119,7 @@ function ApprovedMediaCard({ record }: { record: ApprovedSpeciesRecord }) {
         <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
           {guildLabel}
         </p>
-        <dl className="mt-3 grid gap-2 text-xs text-muted-foreground">
+        <dl className="mt-3 grid grid-cols-1 gap-2 text-xs text-muted-foreground">
           {record.media.assetId && (
             <div>
               <dt className="font-semibold text-foreground">Asset</dt>
@@ -395,7 +397,7 @@ export default function MediaIntelligencePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               Media domain
             </p>
-            <p className="mt-2 font-mono text-sm text-foreground">
+            <p className="mt-2 break-all font-mono text-sm text-foreground">
               {MEDIA_STORAGE_PUBLIC_BASE_URL}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
